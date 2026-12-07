@@ -1,0 +1,956 @@
+.panel {
+  --c-bg: #f2f5f9;
+  --c-ink: #211f37;
+  --c-white: #fff;
+  --c-surface: #fff;
+  --c-border: #d5dbe5;
+  --c-border-strong: #98a2b3;
+  --c-text: #1b1f2a;
+  --c-muted: #4b5565;
+  --c-subtle: #667085;
+  --c-brand: #326691;
+  --c-brand-soft: #e4edf5;
+  --c-brand-dark: #244b6c;
+  --c-sidebar-text: #dce6f0;
+  --c-accent: #4a48b8;
+  --c-accent-soft: #e8e8f8;
+  --c-error: #b42318;
+  --c-error-bg: #fdecea;
+  --c-warn: #8a4b00;
+  --c-warn-bg: #fff3d6;
+  --c-success: #067647;
+  --c-success-bg: #e7f6ec;
+  --c-disabled: #e4e7ec;
+  --c-disabled-text: #667085;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+.panel p,
+.panel h1,
+.panel h2 {
+  margin: 0;
+}
+
+/* Menú lateral */
+
+/* El menú queda fijo a la altura de la ventana: la marca y el buscador arriba, y la lista se desplaza dentro de él (así la página
+   actual siempre se puede ver, aunque el menú sea más largo que la pantalla) */
+.menu {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: 288px;
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 16px 0;
+  background: var(--c-ink);
+}
+
+.menuLista {
+  position: relative; /* los ítems miden su posición contra la lista, para llevar la página actual a la vista */
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* la barra de desplazamiento va al borde del menú; el relleno deja ver el contorno de foco de los ítems */
+  margin: 0 -16px;
+  padding: 4px 16px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(220 230 240 / 28%) transparent;
+}
+
+.soloLector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buscador del menú: filtra las secciones mientras se escribe */
+.buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.buscadorIcono {
+  position: absolute;
+  left: 12px;
+  color: rgb(220 230 240 / 72%);
+  pointer-events: none;
+}
+
+.buscadorCampo {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 40px 9px 36px;
+  border: 1px solid rgb(220 230 240 / 20%);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 6%);
+  color: var(--c-white);
+  caret-color: var(--c-white);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.buscadorCampo::placeholder {
+  color: rgb(220 230 240 / 72%);
+  opacity: 1;
+}
+
+.buscadorCampo::selection {
+  background: var(--c-brand);
+  color: var(--c-white);
+}
+
+.buscadorCampo:hover {
+  border-color: rgb(220 230 240 / 36%);
+}
+
+.buscadorCampo:focus {
+  background: rgb(255 255 255 / 10%);
+  outline: 2px solid var(--c-sidebar-text);
+  outline-offset: 2px;
+}
+
+.buscadorAtajo {
+  position: absolute;
+  right: 10px;
+  min-width: 20px;
+  box-sizing: border-box;
+  padding: 1px 6px;
+  border: 1px solid rgb(220 230 240 / 28%);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  color: rgb(220 230 240 / 80%);
+  pointer-events: none;
+}
+
+.buscadorLimpiar {
+  position: absolute;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-sidebar-text);
+  cursor: pointer;
+}
+
+.buscadorLimpiar:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.buscadorLimpiar:focus-visible {
+  outline: 2px solid var(--c-sidebar-text);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buscadorCampo {
+    transition: none;
+  }
+
+  .menuLista {
+    scroll-behavior: auto;
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--c-white);
+}
+
+.logoDisc {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* el logo de la UCN trae margen blanco; se recorta igual que en el diseño */
+.logoUcn {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+}
+
+.logoUcn img {
+  position: absolute;
+  left: -13.38%;
+  top: -13.38%;
+  width: 126.76%;
+  height: 126.76%;
+}
+
+.nombreSistema {
+  flex: 1;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-ink);
+  /* el nombre del sistema es parte del botón de la marca: no se selecciona como texto */
+  user-select: none;
+}
+
+.marcaEnlace {
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.marcaEnlace:hover {
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+.marcaEnlace:active {
+  transform: scale(0.98);
+}
+
+.marcaEnlace:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcaEnlace {
+    transition: none;
+  }
+
+  .marcaEnlace:active {
+    transform: none;
+  }
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grupoTitulo {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--c-sidebar-text);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--c-sidebar-text);
+  text-decoration: none;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--c-sidebar-text);
+  outline-offset: 2px;
+}
+
+.itemActivo,
+.itemActivo:hover {
+  background: var(--c-brand);
+  color: var(--c-white);
+}
+
+/* Resultados de la búsqueda: lo que coincide va en negrita y subrayado; una pestaña dice de qué sección es */
+.itemTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.itemPadre {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(220 230 240 / 72%);
+}
+
+.itemActivo .itemPadre {
+  color: rgb(255 255 255 / 82%);
+}
+
+.coincidencia {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(220 230 240 / 60%);
+  text-underline-offset: 3px;
+}
+
+.sinResultados {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-sidebar-text);
+}
+
+.sinResultadosLimpiar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sinResultadosLimpiar:focus-visible {
+  outline: 2px solid var(--c-sidebar-text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Esqueleto del área de contenido mientras llega una página que no estaba precargada. Se ve desde el primer instante: React ya
+   lo mantiene al menos 300 ms antes de revelar la página, así que no parpadea, y una zona vacía se sentiría peor */
+.esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: esqueletoEntra 120ms ease-out both;
+}
+
+.esqueletoLinea,
+.esqueletoBloque {
+  background: var(--c-border);
+  border-radius: var(--radius-sm);
+  animation: esqueletoPulso 1.4s ease-in-out infinite;
+}
+
+.esqueletoMigas {
+  width: 180px;
+  height: 14px;
+}
+
+.esqueletoTitulo {
+  width: 280px;
+  height: 32px;
+}
+
+.esqueletoSubtitulo {
+  width: min(560px, 80%);
+  height: 16px;
+}
+
+.esqueletoBloques {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.esqueletoBloque {
+  height: 120px;
+  border-radius: var(--radius-md);
+}
+
+@keyframes esqueletoEntra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes esqueletoPulso {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueletoLinea,
+  .esqueletoBloque {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Contenido */
+
+.contenido {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 40px 48px;
+  /* los avisos entran deslizándose desde la derecha: sin esto, asoma una barra horizontal mientras entran (clip, y no
+     hidden, para no romper los elementos fijos con position: sticky) */
+  overflow-x: clip;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.titulos {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.ruta {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-subtle);
+}
+
+.titulo {
+  font-family: var(--font-titulo), ui-monospace, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--c-ink);
+}
+
+.subtitulo {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-muted);
+}
+
+.periodoUsuario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+
+.pildora {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.pildoraEtiqueta {
+  color: var(--c-muted);
+}
+
+.pildoraValor {
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.selector {
+  position: relative;
+}
+
+.pildoraBoton {
+  font: inherit;
+  cursor: pointer;
+}
+
+.pildoraBoton:hover {
+  border-color: var(--c-subtle);
+}
+
+.pildoraBoton:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
+
+.chevronAbierto {
+  transform: rotate(180deg);
+}
+
+.opciones {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: 0 8px 24px rgba(33, 31, 55, 0.12);
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.opcion:hover,
+.opcion:focus-visible {
+  background: var(--c-bg);
+  outline: none;
+}
+
+.opcionActiva,
+.opcionActiva:hover {
+  background: var(--c-brand-soft);
+}
+
+.opcionNombre {
+  font-size: 13px;
+  color: var(--c-subtle);
+}
+
+.fijo {
+  font-size: 13px;
+  color: var(--c-subtle);
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--c-accent-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--c-accent);
+}
+
+.datosUsuario {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.cerrarSesion {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--c-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Insignias */
+
+.insignia {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.insigniaAdvertencia {
+  background: var(--c-warn-bg);
+  color: var(--c-warn);
+}
+
+.insigniaExito {
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+.insigniaNeutra {
+  background: var(--c-disabled);
+  color: var(--c-muted);
+}
+
+.insigniaInfo {
+  background: var(--c-brand-soft);
+  color: var(--c-brand-dark);
+}
+
+/* Alertas */
+
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: var(--radius-md);
+}
+
+.alertaError {
+  --alerta-color: var(--c-error);
+  border-color: var(--c-error);
+  background: var(--c-error-bg);
+}
+
+.alertaAdvertencia {
+  --alerta-color: var(--c-warn);
+  border-color: var(--c-warn);
+  background: var(--c-warn-bg);
+}
+
+.alertaInfo {
+  --alerta-color: var(--c-brand);
+  border-color: var(--c-brand);
+  background: var(--c-brand-soft);
+}
+
+.alertaExito {
+  --alerta-color: var(--c-success);
+  border-color: var(--c-success);
+  background: var(--c-success-bg);
+}
+
+.alertaIcono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--alerta-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--c-white);
+}
+
+.alertaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alertaTitulo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--c-text);
+}
+
+.alertaDetalle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-muted);
+}
+
+/* Tarjetas */
+
+.tarjeta {
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 132px;
+  padding: 14px 16px;
+}
+
+.pasoCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pasoNumero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--c-accent-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--c-accent);
+}
+
+.pasoTitulo {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--c-ink);
+}
+
+.pasoDetalle {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-muted);
+}
+
+/* la tarjeta entera es el enlace del paso (el ::after del título cubre la tarjeta) */
+.paso {
+  position: relative;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.paso:hover {
+  border-color: var(--c-border-strong);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 7%);
+  transform: translateY(-2px);
+}
+
+.pasoEnlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pasoEnlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.pasoEnlace:focus-visible {
+  outline: none;
+}
+
+.paso:has(.pasoEnlace:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.pasoActual {
+  border-color: var(--c-brand);
+  box-shadow: 0 0 0 1px var(--c-brand);
+}
+
+.pasoBoton {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--c-brand);
+  color: var(--c-white);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.paso:hover .pasoBoton {
+  background: var(--c-brand-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paso,
+  .pasoBoton {
+    transition: none;
+  }
+
+  .paso:hover {
+    transform: none;
+  }
+}
+
+.resumenAvisos {
+  display: grid;
+  grid-template-columns: 549fr 507fr;
+  align-items: start;
+  gap: 16px;
+}
+
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tituloSeccion {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--c-ink);
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.cifra {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.cifraValor {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: var(--c-ink);
+}
+
+.cifraEtiqueta {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px;
+  text-align: center;
+}
+
+.vacioTexto {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-muted);
+}
+
+/* Contenido de un módulo externo dentro del panel (components/panel/marco_modulo.js) */
+.marcoModulo {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* un paso que todavía no se puede hacer: gris, sin enlace ni efecto al pasar el mouse */
+.pasoBloqueado {
+  background: var(--c-bg);
+  border-color: var(--c-border);
+  color: var(--c-subtle);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.pasoBloqueado:hover {
+  border-color: var(--c-border);
+  box-shadow: none;
+  transform: none;
+}
+
+.pasoBloqueado .pasoTitulo,
+.pasoBloqueado .pasoDetalle,
+.pasoBloqueado .pasoNumero {
+  color: var(--c-subtle);
+}
+
+.pasoBloqueado .pasoNumero {
+  background: var(--c-disabled);
+}

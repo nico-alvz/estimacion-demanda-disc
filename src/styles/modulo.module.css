@@ -1,0 +1,322 @@
+/* Los colores y radios son las variables del kit de la plataforma (/kit/tema.css); los valores de respaldo sirven si el
+   módulo se abre fuera de la plataforma, durante el desarrollo. */
+.cuerpo {
+  margin: 0;
+  padding: 4px;
+  background: var(--c-bg, #f2f5f9);
+  color: var(--c-text, #1b1f2a);
+  font-family: var(--fuente-modulo), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pagina {
+  display: grid;
+  gap: 16px;
+}
+
+.tarjeta {
+  padding: 20px;
+  border: 1px solid var(--c-border, #d5dbe5);
+  border-radius: var(--radius-md, 12px);
+  background: var(--c-surface, #fff);
+}
+
+.titulo {
+  margin: 0 0 8px;
+  color: var(--c-ink, #211f37);
+  font-size: 20px;
+}
+
+.subtitulo {
+  margin: 0 0 12px;
+  color: var(--c-ink, #211f37);
+  font-size: 16px;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.datos dt {
+  color: var(--c-muted, #4b5565);
+}
+
+.datos dd {
+  margin: 0;
+}
+
+.tabla {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla th,
+.tabla td {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--c-border, #d5dbe5);
+  text-align: left;
+}
+
+.aviso {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--c-warn, #8a4b00);
+  border-radius: var(--radius-md, 12px);
+  background: var(--c-warn-bg, #fff3d6);
+}
+
+/* Menú de la plataforma */
+.secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px 24px;
+}
+
+.seccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.etiqueta {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--c-brand-soft, #e4e8fb);
+  color: var(--c-brand, #4a48b8);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.propio {
+  background: var(--c-brand-soft, #e4e8fb);
+}
+
+/* -- estimación de demanda -- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.nota {
+  margin: 4px 0 0;
+  max-width: 75ch;
+  color: var(--c-muted, #5b6476);
+  font-size: 14px;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.selector select,
+.selector button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--c-border, #d5dbe5);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--c-surface, #fff);
+  color: var(--c-text, #1b1f2a);
+  font: inherit;
+}
+
+.selector button {
+  border-color: var(--c-brand, #4a48b8);
+  background: var(--c-brand, #4a48b8);
+  color: var(--c-white, #fff);
+  cursor: pointer;
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.cifras > div {
+  min-width: 160px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--c-bg, #f2f5f9);
+}
+
+.cifras dt {
+  color: var(--c-muted, #5b6476);
+  font-size: 13px;
+}
+
+.cifras dd {
+  margin: 2px 0 0;
+  color: var(--c-ink, #211f37);
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cifras > div[data-tono="aviso"] dd,
+.valor[data-tono="aviso"] {
+  color: var(--c-warn, #b45309);
+}
+
+.lista {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  border: 1px solid var(--c-border, #d5dbe5);
+  border-radius: var(--radius-sm, 8px);
+}
+
+.fila summary {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) repeat(4, minmax(96px, auto));
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fila summary::-webkit-details-marker {
+  display: none;
+}
+
+.fila summary:focus-visible {
+  outline: 2px solid var(--c-brand, #4a48b8);
+  outline-offset: 2px;
+}
+
+.fila[open] summary {
+  border-bottom: 1px solid var(--c-border, #d5dbe5);
+}
+
+.asignatura {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.valor {
+  display: grid;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.valor small {
+  color: var(--c-muted, #5b6476);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.detalle {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 16px 24px;
+  padding: 14px;
+}
+
+.puntos {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.grafico {
+  width: 100%;
+  height: auto;
+}
+
+.eje {
+  stroke: var(--c-border-strong, #aab3c2);
+}
+
+.area {
+  fill: var(--c-brand-soft, #e7e6f7);
+  stroke: var(--c-brand, #4a48b8);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.marca {
+  stroke: var(--c-brand, #4a48b8);
+  stroke-dasharray: 3 3;
+}
+
+.punto {
+  fill: var(--c-ink, #211f37);
+  stroke: var(--c-surface, #fff);
+  stroke-width: 2;
+}
+
+.puntoProyeccion {
+  fill: var(--c-surface, #fff);
+  stroke: var(--c-warn, #8a4b00);
+  stroke-width: 2;
+}
+
+.cupo {
+  stroke: var(--c-warn, #8a4b00);
+  stroke-width: 2;
+}
+
+.texto {
+  fill: var(--c-muted, #5b6476);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metodo {
+  margin: 0;
+  padding-left: 20px;
+  max-width: 75ch;
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 860px) {
+  .fila summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .asignatura {
+    grid-column: 1 / -1;
+  }
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+}
+
+.marcaAviso {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--c-warn-bg, #fef3c7);
+  color: var(--c-warn, #b45309);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.nota[data-tono="aviso"] {
+  color: var(--c-warn, #b45309);
+}
+

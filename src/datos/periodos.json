@@ -1,0 +1,833 @@
+{
+ "aviso": "Datos ficticios, generados por scripts/generar_datos.mjs",
+ "periodos": [
+  {
+   "id": 1,
+   "codigo": "202610",
+   "departamento": "Departamento de demostración",
+   "asignaturas": [
+    {
+     "id": 1,
+     "codigo": "DEMO-01000",
+     "nombre": "Introducción a la Programación",
+     "cupo": 85,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 92
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 98
+      }
+     ],
+     "externas": {
+      "encargado_docente": 104,
+      "argos": 137
+     }
+    },
+    {
+     "id": 2,
+     "codigo": "DEMO-01007",
+     "nombre": "Programación Orientada a Objetos",
+     "cupo": 100,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 75
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 80
+      }
+     ],
+     "externas": {
+      "encargado_docente": 79,
+      "argos": null
+     }
+    },
+    {
+     "id": 3,
+     "codigo": "DEMO-01014",
+     "nombre": "Estructuras de Datos",
+     "cupo": 80,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 64
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 63
+      }
+     ],
+     "externas": {
+      "encargado_docente": 70,
+      "argos": null
+     }
+    },
+    {
+     "id": 4,
+     "codigo": "DEMO-01021",
+     "nombre": "Matemáticas Discretas",
+     "cupo": 95,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 63
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 64
+      }
+     ],
+     "externas": {
+      "encargado_docente": 126,
+      "argos": 113
+     }
+    },
+    {
+     "id": 5,
+     "codigo": "DEMO-01028",
+     "nombre": "Bases de Datos",
+     "cupo": 85,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 72
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 65
+      }
+     ],
+     "externas": {
+      "encargado_docente": 76,
+      "argos": null
+     }
+    },
+    {
+     "id": 6,
+     "codigo": "DEMO-01035",
+     "nombre": "Arquitectura de Computadores",
+     "cupo": 50,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 54
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 61
+      }
+     ],
+     "externas": {
+      "encargado_docente": 64,
+      "argos": null
+     }
+    },
+    {
+     "id": 7,
+     "codigo": "DEMO-01042",
+     "nombre": "Sistemas Operativos",
+     "cupo": 80,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 60
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 55
+      }
+     ],
+     "externas": {
+      "encargado_docente": 58,
+      "argos": 75
+     }
+    },
+    {
+     "id": 8,
+     "codigo": "DEMO-01049",
+     "nombre": "Redes de Computadores",
+     "cupo": 70,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 48
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 55
+      }
+     ],
+     "externas": {
+      "encargado_docente": 56,
+      "argos": null
+     }
+    },
+    {
+     "id": 9,
+     "codigo": "DEMO-01056",
+     "nombre": "Ingeniería de Software",
+     "cupo": 80,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 58
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 42
+      }
+     ],
+     "externas": {
+      "encargado_docente": 51,
+      "argos": null
+     }
+    },
+    {
+     "id": 10,
+     "codigo": "DEMO-01063",
+     "nombre": "Análisis de Algoritmos",
+     "cupo": 70,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 52
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 51
+      }
+     ],
+     "externas": {
+      "encargado_docente": 47,
+      "argos": 82
+     }
+    },
+    {
+     "id": 11,
+     "codigo": "DEMO-01070",
+     "nombre": "Desarrollo Web",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 47
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 50
+      }
+     ],
+     "externas": {
+      "encargado_docente": 97,
+      "argos": null
+     }
+    },
+    {
+     "id": 12,
+     "codigo": "DEMO-01077",
+     "nombre": "Computación Gráfica",
+     "cupo": 50,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 23
+      }
+     ],
+     "externas": {
+      "encargado_docente": 22,
+      "argos": null
+     }
+    },
+    {
+     "id": 13,
+     "codigo": "DEMO-01084",
+     "nombre": "Inteligencia Artificial",
+     "cupo": 60,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 38
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 44
+      }
+     ],
+     "externas": {
+      "encargado_docente": 43,
+      "argos": 74
+     }
+    },
+    {
+     "id": 14,
+     "codigo": "DEMO-01091",
+     "nombre": "Aprendizaje Automático",
+     "cupo": 60,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 38
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 45
+      }
+     ],
+     "externas": {
+      "encargado_docente": 43,
+      "argos": null
+     }
+    },
+    {
+     "id": 15,
+     "codigo": "DEMO-01098",
+     "nombre": "Seguridad Informática",
+     "cupo": 65,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 32
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 34
+      }
+     ],
+     "externas": {
+      "encargado_docente": 30,
+      "argos": null
+     }
+    },
+    {
+     "id": 16,
+     "codigo": "DEMO-01105",
+     "nombre": "Compiladores",
+     "cupo": 25,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 27
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 30
+      }
+     ],
+     "externas": {
+      "encargado_docente": 29,
+      "argos": 39
+     }
+    },
+    {
+     "id": 17,
+     "codigo": "DEMO-01112",
+     "nombre": "Sistemas Distribuidos",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 22
+      }
+     ],
+     "externas": {
+      "encargado_docente": 23,
+      "argos": null
+     }
+    },
+    {
+     "id": 18,
+     "codigo": "DEMO-01119",
+     "nombre": "Gestión de Proyectos de Software",
+     "cupo": 60,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 48
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 37
+      }
+     ],
+     "externas": {
+      "encargado_docente": 72,
+      "argos": null
+     }
+    },
+    {
+     "id": 19,
+     "codigo": "DEMO-01126",
+     "nombre": "Interacción Humano Computador",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 26
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 20
+      }
+     ],
+     "externas": {
+      "encargado_docente": 22,
+      "argos": 42
+     }
+    },
+    {
+     "id": 20,
+     "codigo": "DEMO-01133",
+     "nombre": "Taller de Integración",
+     "cupo": 60,
+     "historial": [
+      {
+       "periodo": "202510",
+       "inscritos": 29
+      },
+      {
+       "periodo": "202520",
+       "inscritos": 49
+      }
+     ],
+     "externas": {
+      "encargado_docente": 36,
+      "argos": null
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "codigo": "202620",
+   "departamento": "Departamento de demostración",
+   "asignaturas": [
+    {
+     "id": 1,
+     "codigo": "DEMO-01000",
+     "nombre": "Introducción a la Programación",
+     "cupo": 90,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 98
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 98
+      }
+     ],
+     "externas": {
+      "encargado_docente": 97,
+      "argos": 149
+     }
+    },
+    {
+     "id": 2,
+     "codigo": "DEMO-01007",
+     "nombre": "Programación Orientada a Objetos",
+     "cupo": 110,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 80
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 79
+      }
+     ],
+     "externas": {
+      "encargado_docente": 86,
+      "argos": null
+     }
+    },
+    {
+     "id": 3,
+     "codigo": "DEMO-01014",
+     "nombre": "Estructuras de Datos",
+     "cupo": 95,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 63
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 71
+      }
+     ],
+     "externas": {
+      "encargado_docente": 127,
+      "argos": null
+     }
+    },
+    {
+     "id": 4,
+     "codigo": "DEMO-01021",
+     "nombre": "Matemáticas Discretas",
+     "cupo": 85,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 64
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 66
+      }
+     ],
+     "externas": {
+      "encargado_docente": 62,
+      "argos": 103
+     }
+    },
+    {
+     "id": 5,
+     "codigo": "DEMO-01028",
+     "nombre": "Bases de Datos",
+     "cupo": 80,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 65
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 55
+      }
+     ],
+     "externas": {
+      "encargado_docente": 55,
+      "argos": null
+     }
+    },
+    {
+     "id": 6,
+     "codigo": "DEMO-01035",
+     "nombre": "Arquitectura de Computadores",
+     "cupo": 55,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 61
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 63
+      }
+     ],
+     "externas": {
+      "encargado_docente": 57,
+      "argos": null
+     }
+    },
+    {
+     "id": 7,
+     "codigo": "DEMO-01042",
+     "nombre": "Sistemas Operativos",
+     "cupo": 90,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 55
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 59
+      }
+     ],
+     "externas": {
+      "encargado_docente": 53,
+      "argos": 102
+     }
+    },
+    {
+     "id": 8,
+     "codigo": "DEMO-01049",
+     "nombre": "Redes de Computadores",
+     "cupo": 90,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 55
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 58
+      }
+     ],
+     "externas": {
+      "encargado_docente": 52,
+      "argos": null
+     }
+    },
+    {
+     "id": 9,
+     "codigo": "DEMO-01056",
+     "nombre": "Ingeniería de Software",
+     "cupo": 60,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 42
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 40
+      }
+     ],
+     "externas": {
+      "encargado_docente": 39,
+      "argos": null
+     }
+    },
+    {
+     "id": 10,
+     "codigo": "DEMO-01063",
+     "nombre": "Análisis de Algoritmos",
+     "cupo": 65,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 51
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 44
+      }
+     ],
+     "externas": {
+      "encargado_docente": 93,
+      "argos": 64
+     }
+    },
+    {
+     "id": 11,
+     "codigo": "DEMO-01070",
+     "nombre": "Desarrollo Web",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 50
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 48
+      }
+     ],
+     "externas": {
+      "encargado_docente": 47,
+      "argos": null
+     }
+    },
+    {
+     "id": 12,
+     "codigo": "DEMO-01077",
+     "nombre": "Computación Gráfica",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 23
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 35
+      }
+     ],
+     "externas": {
+      "encargado_docente": 30,
+      "argos": null
+     }
+    },
+    {
+     "id": 13,
+     "codigo": "DEMO-01084",
+     "nombre": "Inteligencia Artificial",
+     "cupo": 65,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 44
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 41
+      }
+     ],
+     "externas": {
+      "encargado_docente": 48,
+      "argos": 65
+     }
+    },
+    {
+     "id": 14,
+     "codigo": "DEMO-01091",
+     "nombre": "Aprendizaje Automático",
+     "cupo": 70,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 45
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 46
+      }
+     ],
+     "externas": {
+      "encargado_docente": 47,
+      "argos": null
+     }
+    },
+    {
+     "id": 15,
+     "codigo": "DEMO-01098",
+     "nombre": "Seguridad Informática",
+     "cupo": 65,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 34
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 40
+      }
+     ],
+     "externas": {
+      "encargado_docente": 40,
+      "argos": null
+     }
+    },
+    {
+     "id": 16,
+     "codigo": "DEMO-01105",
+     "nombre": "Compiladores",
+     "cupo": 30,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 30
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 37
+      }
+     ],
+     "externas": {
+      "encargado_docente": 34,
+      "argos": 52
+     }
+    },
+    {
+     "id": 17,
+     "codigo": "DEMO-01112",
+     "nombre": "Sistemas Distribuidos",
+     "cupo": 45,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 22
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 20
+      }
+     ],
+     "externas": {
+      "encargado_docente": 40,
+      "argos": null
+     }
+    },
+    {
+     "id": 18,
+     "codigo": "DEMO-01119",
+     "nombre": "Gestión de Proyectos de Software",
+     "cupo": 55,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 37
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 40
+      }
+     ],
+     "externas": {
+      "encargado_docente": 37,
+      "argos": null
+     }
+    },
+    {
+     "id": 19,
+     "codigo": "DEMO-01126",
+     "nombre": "Interacción Humano Computador",
+     "cupo": 50,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 20
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 32
+      }
+     ],
+     "externas": {
+      "encargado_docente": 26,
+      "argos": 36
+     }
+    },
+    {
+     "id": 20,
+     "codigo": "DEMO-01133",
+     "nombre": "Taller de Integración",
+     "cupo": 65,
+     "historial": [
+      {
+       "periodo": "202520",
+       "inscritos": 49
+      },
+      {
+       "periodo": "202610",
+       "inscritos": 45
+      }
+     ],
+     "externas": {
+      "encargado_docente": 46,
+      "argos": null
+     }
+    },
+    {
+     "id": 100,
+     "codigo": "DEMO-02000",
+     "nombre": "Computación Cuántica",
+     "cupo": 30,
+     "historial": [],
+     "externas": {
+      "encargado_docente": 25,
+      "argos": null
+     }
+    },
+    {
+     "id": 101,
+     "codigo": "DEMO-02007",
+     "nombre": "Ciencia de Datos Aplicada",
+     "cupo": 30,
+     "historial": [],
+     "externas": {
+      "encargado_docente": 30,
+      "argos": null
+     }
+    }
+   ]
+  }
+ ]
+}

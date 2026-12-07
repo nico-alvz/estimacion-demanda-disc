@@ -1,0 +1,17 @@
+{
+  "name": "disc-modulo-prediccion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demostración pública del módulo de estimación de demanda de DISC Scheduling, con datos ficticios.",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "test": "node --test test/*.test.mjs",
+    "datos": "node scripts/generar_datos.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.28",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  }
+}

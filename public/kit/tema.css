@@ -1,0 +1,32 @@
+/* Kit de diseño de DISC Scheduling para los módulos externos: las mismas variables de color y radio del panel. Un módulo
+   lo enlaza con <link rel="stylesheet" href="/kit/tema.css">: al abrirse desde la plataforma (mismo origen) toma siempre
+   los colores vigentes. Generado desde src/styles/panel.module.css: si cambia la paleta, se actualiza aquí. */
+:root {
+  --c-bg: #f2f5f9;
+  --c-ink: #211f37;
+  --c-white: #fff;
+  --c-surface: #fff;
+  --c-border: #d5dbe5;
+  --c-border-strong: #98a2b3;
+  --c-text: #1b1f2a;
+  --c-muted: #4b5565;
+  --c-subtle: #667085;
+  --c-brand: #326691;
+  --c-brand-soft: #e4edf5;
+  --c-brand-dark: #244b6c;
+  --c-sidebar-text: #dce6f0;
+  --c-accent: #4a48b8;
+  --c-accent-soft: #e8e8f8;
+  --c-error: #b42318;
+  --c-error-bg: #fdecea;
+  --c-warn: #8a4b00;
+  --c-warn-bg: #fff3d6;
+  --c-success: #067647;
+  --c-success-bg: #e7f6ec;
+  --c-disabled: #e4e7ec;
+  --c-disabled-text: #667085;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --kit-fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
