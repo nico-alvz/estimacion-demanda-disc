@@ -6,8 +6,9 @@ import { AVISO_PROYECCION, MARGEN, densidad, estimar } from "../lib/triangular";
 import styles from "../styles/modulo.module.css";
 
 // La misma página del módulo (src/app/page.js del módulo en la plataforma), con los periodos ya cargados: elegir otro
-// periodo no recarga la página. Dos cambios respecto del módulo: la Proyección del Encargado Docente va en cada fila, junto
-// al promedio histórico, y el periodo elegido se le avisa al panel para que su encabezado diga el mismo.
+// periodo no recarga la página. Cambios respecto del módulo: la Proyección del Encargado Docente va en cada fila, junto al
+// promedio histórico; el periodo elegido se le avisa al panel para que su encabezado diga el mismo; y en el triángulo las
+// etiquetas no se montan ni se salen del borde.
 
 const entero = (x) => Math.round(x).toLocaleString("es-CL");
 
@@ -210,44 +211,78 @@ function Fila({ a }) {
 }
 
 // El triángulo de la distribución, con P10, P50 y P90, los datos de la asignatura y el cupo actual.
+const ANCHO_LETRA = 5.8; // ancho aproximado de una cifra o letra del texto del gráfico (10 px)
+const ancho_texto = (s) => s.length * ANCHO_LETRA;
+
+// Ubica las etiquetas de P10, P50 y P90 bajo el eje. Cada una va centrada en su marca, sin salirse del gráfico. Si choca con
+// la anterior de su fila, baja a la fila siguiente: pasa cuando los percentiles quedan muy juntos, en las asignaturas
+// grandes.
+function ubicar_etiquetas(marcas, x, W) {
+  const fin_de_fila = [];
+  return marcas.map(([nombre, v]) => {
+    const texto = `${nombre} ${entero(v)}`;
+    const mitad = ancho_texto(texto) / 2;
+    const centro = Math.min(Math.max(x(v), mitad + 1), W - mitad - 1);
+    let fila = fin_de_fila.findIndex((fin) => centro - mitad >= fin + 4);
+    if (fila === -1) fila = fin_de_fila.length;
+    fin_de_fila[fila] = centro + mitad;
+    return { nombre, v, texto, centro, fila };
+  });
+}
+
 function Triangulo({ e, cupo }) {
-  const W = 360, H = 140, M = 16;
+  const W = 360, M = 16, EJE = 112, ALTO_FILA = 12;
   const hasta = Math.max(e.b, cupo ?? 0, e.proyeccion ?? 0) * 1.05;
   const x = (v) => M + ((W - 2 * M) * v) / hasta;
   const tope = densidad(e, e.c) || 2 / (e.b - e.a); // con promedio 0 (c = a) la densidad en c es 0: se usa la altura del triángulo
-  const y = (d) => H - 28 - ((H - 48) * d) / tope;
-  const marcas = [
-    ["P10", e.p10],
-    ["P50", e.p50],
-    ["P90", e.p90],
-  ];
+  const y = (d) => EJE - ((EJE - 20) * d) / tope;
+  const etiquetas = ubicar_etiquetas(
+    [
+      ["P10", e.p10],
+      ["P50", e.p50],
+      ["P90", e.p90],
+    ],
+    x,
+    W,
+  );
+  const H = EJE + 28 + ALTO_FILA * Math.max(...etiquetas.map((t) => t.fila));
+  const texto_cupo = `Cupo actual ${cupo}`;
+  // la etiqueta del cupo va a la derecha de su línea; si ahí no cabe, a la izquierda
+  const cupo_a_la_izquierda = cupo != null && x(cupo) + 4 + ancho_texto(texto_cupo) > W;
   return (
     <svg className={styles.grafico} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Distribución entre ${entero(e.a)} y ${entero(e.b)} inscritos, con lo más probable en ${entero(e.c)}`}>
-      <line x1={M} x2={W - M} y1={H - 28} y2={H - 28} className={styles.eje} />
+      <line x1={M} x2={W - M} y1={EJE} y2={EJE} className={styles.eje} />
       <polygon points={`${x(e.a)},${y(0)} ${x(e.c)},${y(tope)} ${x(e.b)},${y(0)}`} className={styles.area} />
-      {marcas.map(([nombre, v]) => (
-        <g key={nombre}>
-          <line x1={x(v)} x2={x(v)} y1={y(densidad(e, v))} y2={H - 28} className={styles.marca} />
-          <text x={x(v)} y={H - 12} textAnchor="middle" className={styles.texto}>
-            {nombre} {entero(v)}
+      {etiquetas.map((t) => (
+        <g key={t.nombre}>
+          <line x1={x(t.v)} x2={x(t.v)} y1={y(densidad(e, t.v))} y2={EJE} className={styles.marca} />
+          <text x={t.centro} y={EJE + 16 + ALTO_FILA * t.fila} textAnchor="middle" className={styles.texto}>
+            {t.texto}
           </text>
         </g>
       ))}
       {e.historial.map((h) => (
-        <circle key={h.periodo} cx={x(h.inscritos)} cy={H - 28} r={4} className={styles.punto}>
+        <circle key={h.periodo} cx={x(h.inscritos)} cy={EJE} r={4} className={styles.punto}>
           <title>{`Inscritos ${h.periodo}: ${h.inscritos}`}</title>
         </circle>
       ))}
       {e.proyeccion !== null ? (
-        <circle cx={x(e.proyeccion)} cy={H - 28} r={5} className={styles.puntoProyeccion}>
+        <circle cx={x(e.proyeccion)} cy={EJE} r={5} className={styles.puntoProyeccion}>
           <title>{`Proyección del Encargado Docente: ${e.proyeccion} (no se usa en el cálculo)`}</title>
         </circle>
       ) : null}
       {cupo !== null && cupo !== undefined ? (
         <g>
-          <line x1={x(cupo)} x2={x(cupo)} y1={8} y2={H - 28} className={styles.cupo} />
-          <text x={x(cupo)} y={8} dx={4} dy={4} className={styles.texto}>
-            Cupo actual {cupo}
+          <line x1={x(cupo)} x2={x(cupo)} y1={8} y2={EJE} className={styles.cupo} />
+          <text
+            x={x(cupo)}
+            y={8}
+            dx={cupo_a_la_izquierda ? -4 : 4}
+            dy={4}
+            textAnchor={cupo_a_la_izquierda ? "end" : "start"}
+            className={styles.texto}
+          >
+            {texto_cupo}
           </text>
         </g>
       ) : null}
