@@ -188,7 +188,7 @@
 
 .fila summary {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) repeat(4, minmax(96px, auto));
+  grid-template-columns: minmax(220px, 1fr) repeat(5, minmax(96px, auto));
   align-items: center;
   gap: 12px;
   padding: 10px 14px;

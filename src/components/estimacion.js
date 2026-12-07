@@ -1,23 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { nombre_periodo } from "../lib/periodos";
 import { AVISO_PROYECCION, MARGEN, densidad, estimar } from "../lib/triangular";
 import styles from "../styles/modulo.module.css";
 
 // La misma página del módulo (src/app/page.js del módulo en la plataforma), con los periodos ya cargados: elegir otro
-// periodo no recarga la página. Fila y Triangulo son los del módulo, sin cambios.
+// periodo no recarga la página. Dos cambios respecto del módulo: la Proyección del Encargado Docente va en cada fila, junto
+// al promedio histórico, y el periodo elegido se le avisa al panel para que su encabezado diga el mismo.
 
 const entero = (x) => Math.round(x).toLocaleString("es-CL");
-
-const nombre_periodo = (codigo) => {
-  const t = String(codigo);
-  return t.endsWith("10") ? `1.er semestre ${t.slice(0, 4)}` : t.endsWith("20") ? `2.º semestre ${t.slice(0, 4)}` : t;
-};
 
 export default function Estimacion({ periodos }) {
   const ordenados = useMemo(() => [...periodos].sort((x, y) => String(y.codigo).localeCompare(String(x.codigo))), [periodos]);
   const [periodo_id, setPeriodoId] = useState(String(ordenados[0]?.id ?? ""));
   const periodo = ordenados.find((p) => String(p.id) === periodo_id) ?? ordenados[0];
+  const codigo = periodo?.codigo;
+  useEffect(() => {
+    if (codigo === undefined || window.parent === window) return;
+    window.parent.postMessage({ tipo: "modulo-periodo", etiqueta: nombre_periodo(codigo) }, window.location.origin);
+  }, [codigo]);
   if (!periodo) return <p className={styles.aviso}>No hay periodos para estimar.</p>;
 
   const estimadas = periodo.asignaturas
@@ -37,8 +39,8 @@ export default function Estimacion({ periodos }) {
               Inscritos esperados en {nombre_periodo(periodo.codigo)}
             </h1>
             <p className={styles.nota}>
-              Con los inscritos de periodos anteriores que trae la planilla. La Proyección del Encargado Docente no entra al
-              cálculo: solo se compara con la historia.
+              Con los inscritos de periodos anteriores que trae la planilla. La Proyección del Encargado Docente va al lado
+              en cada asignatura para leerlas juntas, pero no entra al cálculo.
             </p>
           </div>
           {ordenados.length > 1 ? (
@@ -117,6 +119,12 @@ export default function Estimacion({ periodos }) {
             número. El cupo sugerido es el P90 redondeado hacia arriba.
           </li>
           <li>
+            <strong>Datos mínimos:</strong> un periodo anterior con inscritos. La especificación de requisitos propone pedir tres
+            semestres y usar el menor y el mayor del historial como mínimo y máximo, pero la planilla trae a lo más dos
+            semestres por asignatura: con ese criterio no se estimaría ninguna, y con dos datos el rango sería solo la
+            distancia entre ellos. Por eso el margen es fijo, mientras ese criterio siga propuesto.
+          </li>
+          <li>
             <strong>Las proyecciones no se usan en el cálculo.</strong> La de ARGOS no está claro qué mide y venía muy por sobre
             los inscritos. La del Encargado Docente se compara con la historia: si se aleja más de un{" "}
             {Math.round(AVISO_PROYECCION * 100)} %, la asignatura se marca para revisarla.
@@ -146,6 +154,10 @@ function Fila({ a }) {
         <span className={styles.valor}>
           <small>Promedio histórico</small>
           {entero(e.c)}
+        </span>
+        <span className={styles.valor} data-tono={e.proyeccion_distinta ? "aviso" : undefined}>
+          <small>Proyección del Encargado</small>
+          {e.proyeccion !== null ? entero(e.proyeccion) : "Sin proyección"}
         </span>
         <span className={styles.valor}>
           <small>P10 a P90</small>

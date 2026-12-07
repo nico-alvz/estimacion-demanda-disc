@@ -1,9 +1,10 @@
+import datos from "../../datos/periodos.json";
 import AvisoDemo from "../../components/panel/aviso_demo";
-import Encabezado from "../../components/panel/encabezado";
-import MarcoModulo from "../../components/panel/marco_modulo";
 import MenuLateral from "../../components/panel/menu_lateral";
+import PantallaModulo from "../../components/panel/pantalla_modulo";
 import { MANIFIESTO } from "../../lib/manifiesto";
 import { menuPara } from "../../lib/menu";
+import { mas_nuevo, nombre_periodo } from "../../lib/periodos";
 import { iosevka_charon, inter } from "../../lib/fuentes_panel";
 import styles from "../../styles/panel.module.css";
 
@@ -32,8 +33,13 @@ export default function PaginaDelModulo() {
     <div className={`${inter.className} ${iosevka_charon.variable} ${styles.panel}`}>
       <MenuLateral menu={menuPara(PERFIL, [APORTE], { ciencias_basicas: true })} inicio_href="/inicio" />
       <main className={styles.contenido}>
-        <Encabezado ruta={`${MANIFIESTO.grupo} › ${MANIFIESTO.nombre}`} titulo={ITEM.etiqueta} subtitulo={ITEM.descripcion} />
-        <MarcoModulo src={`${BASE}/modulo/`} titulo={ITEM.etiqueta} />
+        <PantallaModulo
+          ruta={`${MANIFIESTO.grupo} › ${MANIFIESTO.nombre}`}
+          titulo={ITEM.etiqueta}
+          subtitulo={ITEM.descripcion}
+          periodo_inicial={datos.periodos.length ? nombre_periodo(mas_nuevo(datos.periodos).codigo) : "Sin periodo"}
+          src={`${BASE}/modulo/`}
+        />
       </main>
       <AvisoDemo />
     </div>

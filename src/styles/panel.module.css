@@ -528,6 +528,36 @@
   outline-offset: 2px;
 }
 
+/* Solo en la demostración: la marca que avisa que los datos son ficticios (abre el aviso), junto a la ruta */
+.rutaDemo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.marcaDemo {
+  padding: 0 10px;
+  border: 1px solid var(--c-warn);
+  border-radius: var(--radius-pill);
+  background: var(--c-warn-bg);
+  color: var(--c-warn);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.marcaDemo:hover {
+  text-decoration: underline;
+}
+
+.marcaDemo:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
+
 .chevronAbierto {
   transform: rotate(180deg);
 }

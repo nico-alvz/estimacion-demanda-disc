@@ -9,6 +9,10 @@ percentil 90 del modelo, que según el modelo cubre la demanda en 9 de cada 10 c
 
 La página es la misma pantalla de la plataforma con el módulo abierto: el menú lateral, el encabezado y el marco del módulo
 son copias de los del panel de DISC Scheduling. Las demás secciones del menú no están: al abrirlas aparece un aviso.
+Respecto de la plataforma cambian tres cosas:
+- la píldora **Datos ficticios** del encabezado, siempre visible;
+- el periodo del encabezado sigue al que se elige en el módulo;
+- cada asignatura muestra la Proyección del Encargado Docente junto al promedio histórico, para leerlas juntas.
 
 **Los datos de esta demostración son ficticios:** asignaturas, inscritos, cupos y proyecciones los genera
 `scripts/generar_datos.mjs` con una semilla fija. En la plataforma, el módulo lee los inscritos de periodos anteriores
@@ -25,7 +29,11 @@ El cálculo está en `src/lib/triangular.js` y es el mismo del módulo. Sus prue
    - ARGOS se deja fuera.
    - La proyección del Encargado Docente se compara con la historia: si se aleja más de un 50 %, la asignatura se marca
      para revisarla.
-5. Una asignatura sin inscritos anteriores no se estima.
+5. Una asignatura sin inscritos anteriores no se estima: basta un periodo anterior con inscritos.
+
+La especificación de requisitos propone pedir tres semestres de historia y usar el menor y el mayor como mínimo y máximo.
+La planilla trae a lo más dos semestres por asignatura: con ese criterio no se estimaría ninguna, y con dos datos el rango
+sería solo la distancia entre ellos. Por eso el margen es fijo, mientras ese criterio siga propuesto.
 
 En la plataforma, el margen de 24 se calibró con la planilla real del departamento:
 - el inscrito real quedó entre P10 y P90 en 12 de 15 asignaturas;
